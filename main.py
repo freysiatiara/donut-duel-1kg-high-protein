@@ -32,6 +32,11 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
     os.chmod(path, 0o644)
+    # Guard: the graded file must be exactly the recipe, nothing more.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == RECIPE, "entry.txt differs from RECIPE"
+    assert len(written) == 985, "entry.txt must be exactly 985 chars"
 
 
 if __name__ == "__main__":
